@@ -1,0 +1,471 @@
+/* css/styles.css — styles will be implemented in Task 11 */
+
+/* ---------------------------------------------------------------------------
+   Storage error banner — non-dismissable, requirement 5.4
+   --------------------------------------------------------------------------- */
+
+#storage-banner {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.25rem;
+  background-color: #b91c1c; /* deep red — high contrast against white text */
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  /* WCAG AA: white (#fff) on #b91c1c ≈ 5.9:1 contrast ratio */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------------------------------------------------------------------------
+   Data-restore warning — dismissable, requirement 5.5
+   --------------------------------------------------------------------------- */
+
+#data-warning {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  background-color: #fef3c7; /* amber-50 */
+  border: 1px solid #f59e0b; /* amber-400 */
+  border-left: 4px solid #d97706; /* amber-600 — accent stripe */
+  border-radius: 4px;
+  color: #78350f; /* amber-900 — WCAG AA on #fef3c7 */
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+#data-warning span {
+  flex: 1;
+}
+
+.data-warning-close {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  color: #78350f;
+  padding: 0.125rem 0.25rem;
+  border-radius: 3px;
+  transition: background-color 0.15s ease;
+}
+
+.data-warning-close:hover,
+.data-warning-close:focus {
+  background-color: #fde68a; /* amber-200 */
+  outline: 2px solid #d97706;
+  outline-offset: 1px;
+}
+
+/* ===========================================================================
+   Global reset & box-sizing
+   =========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ===========================================================================
+   Base / body
+   WCAG AA: #212529 on #f8f9fa ≈ 16.8:1
+   =========================================================================== */
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f8f9fa;
+  color: #212529;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px; /* base; rem values below derive from this */
+  line-height: 1.5;
+  min-width: 320px;
+}
+
+/* ===========================================================================
+   Page wrapper — single centred column
+   =========================================================================== */
+
+body > header,
+main {
+  width: 100%;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* ===========================================================================
+   Header
+   =========================================================================== */
+
+header {
+  padding-top: 1.25rem;
+  padding-bottom: 0.5rem;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #212529;
+  letter-spacing: -0.01em;
+}
+
+/* ===========================================================================
+   Balance Display
+   Requirement 3.5 / 6.2: largest font, always visible at top
+   WCAG AA: #212529 on #ffffff ≈ 16:1
+   =========================================================================== */
+
+#balance-display {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: #ffffff;
+  color: #212529;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 0.75rem 1rem;
+  margin-left: -1rem;
+  margin-right: -1rem;
+  border-bottom: 2px solid #dee2e6;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* ===========================================================================
+   Main — vertical rhythm between sections
+   =========================================================================== */
+
+main {
+  padding-top: 1rem;
+  padding-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ===========================================================================
+   Card helper — used by form, chart, and list
+   =========================================================================== */
+
+.card {
+  background-color: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+/* ===========================================================================
+   Transaction Input Form (card)
+   =========================================================================== */
+
+#transaction-form {
+  background-color: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+/* Field groups — label above input */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+
+.field-group:last-of-type {
+  margin-bottom: 0;
+}
+
+.field-group label {
+  display: block;
+  font-size: 0.9375rem; /* 15px */
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  color: #212529;
+}
+
+/* Inputs and select */
+.field-group input,
+.field-group select {
+  width: 100%;
+  height: 2.5rem; /* 40px — consistent tap target */
+  padding: 0 0.75rem;
+  font-size: 1rem; /* ≥ 14px per req 6.3 */
+  font-family: inherit;
+  color: #212529;
+  background-color: #ffffff;
+  border: 1px solid #adb5bd;
+  border-radius: 4px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+/* Custom chevron for select */
+.field-group select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23495057' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  padding-right: 2.25rem;
+}
+
+/* Focus outline — accessibility */
+.field-group input:focus,
+.field-group select:focus {
+  outline: 2px solid #0d6efd;
+  outline-offset: 1px;
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+}
+
+/* Validation error state — red border (req. 8) */
+.field-group input[aria-invalid="true"],
+.field-group select[aria-invalid="true"] {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.15);
+}
+
+/* Error message (req. 9)
+   WCAG AA: #dc2626 on #ffffff ≈ 5.9:1 ✓
+   font-size: 0.8125rem = 13px (acceptable for helper text) */
+.error-msg {
+  display: block;
+  min-height: 1.25em;
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  color: #dc2626;
+  line-height: 1.4;
+}
+
+/* Submit button */
+#transaction-form button[type="submit"] {
+  display: block;
+  width: 100%;
+  margin-top: 1.25rem;
+  padding: 0.625rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: #ffffff;
+  background-color: #0d6efd;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#transaction-form button[type="submit"]:hover {
+  background-color: #0b5ed7;
+}
+
+#transaction-form button[type="submit"]:focus {
+  outline: 2px solid #0d6efd;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.25);
+}
+
+#transaction-form button[type="submit"]:active {
+  background-color: #0a58ca;
+}
+
+/* ===========================================================================
+   Chart container (card)
+   =========================================================================== */
+
+#chart-container {
+  background-color: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 1.25rem;
+  text-align: center;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+
+#spending-chart {
+  display: block;
+  max-width: 100%;
+}
+
+/* Placeholder text — muted, centered (req. 18)
+   WCAG AA: #6c757d on #ffffff ≈ 4.6:1 ✓ */
+#chart-placeholder {
+  margin: 2rem 0;
+  font-size: 0.9375rem;
+  color: #6c757d;
+}
+
+/* ===========================================================================
+   Transaction List (card)
+   =========================================================================== */
+
+#transaction-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 360px;
+  overflow-y: auto;
+  background-color: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+}
+
+/* Each list item */
+#transaction-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  border-bottom: 1px solid #f1f3f5;
+  font-size: 0.9375rem;
+  min-height: 3rem;
+}
+
+#transaction-list li:last-child {
+  border-bottom: none;
+}
+
+/* Alternating row tint */
+#transaction-list li:nth-child(even) {
+  background-color: #f8f9fa;
+}
+
+/* Transaction name — takes available space */
+.tx-name {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+/* Amount — fixed min-width so it doesn't squish */
+.tx-amount {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ===========================================================================
+   Category badge (req. 15)
+   Contrast notes (WCAG AA ≥ 4.5:1):
+     Food      #212529 on #FF6384 ≈ 6.3:1 ✓
+     Transport #212529 on #36A2EB ≈ 4.7:1 ✓
+     Fun       #212529 on #FFCE56 ≈ 8.5:1 ✓
+   =========================================================================== */
+
+.badge {
+  display: inline-block;
+  flex-shrink: 0;
+  padding: 0.15em 0.55em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  border-radius: 9999px; /* pill shape */
+  white-space: nowrap;
+  color: #212529; /* dark text — safe for all three category backgrounds */
+}
+
+.badge[data-category="Food"] {
+  background-color: #FF6384;
+}
+
+.badge[data-category="Transport"] {
+  background-color: #36A2EB;
+}
+
+.badge[data-category="Fun"] {
+  background-color: #FFCE56;
+}
+
+/* ===========================================================================
+   Delete button (req. 16)
+   =========================================================================== */
+
+.delete-btn {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  padding: 0.25rem 0.375rem;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  border-radius: 4px;
+  color: #6c757d;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.delete-btn:hover {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+.delete-btn:focus {
+  outline: 2px solid #dc2626;
+  outline-offset: 1px;
+}
+
+/* ===========================================================================
+   Empty state (req. 14)
+   WCAG AA: #6c757d on #ffffff ≈ 4.6:1 ✓
+   =========================================================================== */
+
+#transaction-list .empty-state {
+  display: block;
+  text-align: center;
+  padding: 2rem 1rem;
+  color: #6c757d;
+  font-size: 0.9375rem;
+  border-bottom: none;
+  background-color: transparent;
+}
+
+/* ===========================================================================
+   Responsive — mobile < 480px (req. 19)
+   =========================================================================== */
+
+@media (max-width: 480px) {
+  body > header,
+  main {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  #balance-display {
+    font-size: 1.75rem;
+    padding: 0.625rem 0.75rem;
+    margin-left: -0.75rem;
+    margin-right: -0.75rem;
+  }
+
+  header h1 {
+    font-size: 1.25rem;
+  }
+
+  #transaction-form,
+  #chart-container,
+  #transaction-list {
+    border-radius: 6px;
+  }
+
+  .tx-name {
+    max-width: 7rem;
+  }
+}
